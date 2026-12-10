@@ -1,0 +1,70 @@
+Table Customers {
+  Customer_id int [pk, increment]
+  first_name varchar(50) [not null]
+  last_name varchar(50) [not null]
+  email varchar(100) [unique, not null]
+  phone varchar(20)
+ }
+
+Table Addresses {
+  address_id int [pk, increment]
+  address_line_1 varchar(100) [not null]
+  address_line_2 varchar(100)
+  city varchar(50)
+  postcode varchar(15)
+  country varchar(50)
+ }
+
+Table Customer_Addresses {
+  customer_id int
+  address_id int
+
+  indexes {
+    (customer_id, address_id) [pk]
+  }
+}
+
+Table Categories {
+  category_id int [pk, increment]
+  category_name varchar(100) [not null]
+  description varchar(255)
+}
+
+Table Products {
+  product_id int [pk, increment]
+  category_id int [not null]
+  product_name varchar(100) [not null]
+  description varchar(255)
+  price decimal(10,2) [not null]
+  stock_quantity int
+}
+
+Table Orders {
+  order_id int [pk, increment]
+  customer_id int [not null]
+  order_date date
+  order_status varchar(30)
+}
+
+Table Order_Items {
+  order_id int
+  product_id int
+  quantity int [not null]
+  unit_price decimal(10,2) [not null]
+
+  indexes {
+    (order_id, product_id) [pk]
+  }
+}
+
+// Relationships
+
+Ref: Customer_Addresses.customer_id > Customers.Customer_id
+Ref: Customer_Addresses.address_id > Addresses.address_id
+
+Ref: Orders.customer_id > Customers.Customer_id
+
+Ref: Products.category_id > Categories.category_id
+
+Ref: Order_Items.order_id > Orders.order_id
+Ref: Order_Items.product_id > Products.product_id
